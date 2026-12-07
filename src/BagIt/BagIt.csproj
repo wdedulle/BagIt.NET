@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>BagIt</RootNamespace>
+
+    <!-- NuGet package metadata -->
+    <PackageId>BagIt.NET</PackageId>
+    <Version>1.9.0</Version>
+    <Authors>Chris Adams;Ed Summers</Authors>
+    <Company>Library of Congress</Company>
+    <Title>BagIt.NET</Title>
+    <Description>Create, open, validate and save BagIt packages. A .NET port of bagit-python (BagIt 1.0 and the earlier 0.93-0.97 specification versions).</Description>
+    <PackageTags>bagit;bagit-python;digital-preservation;checksum;manifest;fixity;archive</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/LibraryOfCongress/bagit-python</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/LibraryOfCongress/bagit-python</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Initial .NET port of bagit-python 1.9.0.</PackageReleaseNotes>
+
+    <!-- Packaging quality -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.100" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>
